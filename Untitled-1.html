@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Feliz Cumpleaños Vico 💌</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Fuente cursiva para la carta -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  min-height:100vh;
+  background:linear-gradient(135deg,#ff758c,#845ec2);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Segoe UI',sans-serif;
+  overflow:hidden;
+}
+
+/* TARJETA */
+.card{
+  background:rgba(255,255,255,0.18);
+  backdrop-filter:blur(14px);
+  border-radius:25px;
+  padding:30px;
+  text-align:center;
+  color:#fff;
+  max-width:360px;
+  z-index:2;
+}
+
+.card img{
+  width:130px;
+  height:130px;
+  border-radius:50%;
+  object-fit:cover;
+  border:4px solid #fff;
+  margin-bottom:10px;
+}
+
+.age{
+  font-size:3.5rem;
+  color:#ffd700;
+  animation:latido 1.5s infinite;
+}
+
+@keyframes latido{
+  50%{transform:scale(1.1)}
+}
+
+button{
+  margin-top:16px;
+  padding:14px 26px;
+  border-radius:30px;
+  border:none;
+  font-weight:bold;
+  font-size:1rem;
+  cursor:pointer;
+  background:#fff;
+  color:#845ec2;
+}
+
+/* MODAL */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.65);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:5;
+}
+
+/* SOBRE */
+.envelope{
+  width:480px;
+  height:340px;
+  background:#f2f2f2;
+  border-radius:15px;
+  position:relative;
+  box-shadow:0 20px 40px rgba(0,0,0,.25);
+  overflow:hidden;
+  perspective:1200px; /* para efecto 3D al abrir la solapa */
+}
+
+.flap{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:#e6e6e6;
+  clip-path:polygon(0 0,100% 0,50% 55%);
+  transform-origin:top center;
+  transform-style:preserve-3d;
+  backface-visibility:hidden;
+  transition:transform 0.9s cubic-bezier(.2,.9,.2,1), box-shadow 0.5s;
+  z-index:3;
+}
+
+/* SELLO */
+.stamp{
+  position:absolute;
+  right:18px;
+  bottom:18px;
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  background:#ff5d8f;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#fff;
+  font-size:20px;
+  z-index:4;
+}
+
+/* CARTA */
+.letter{
+  position:absolute;
+  bottom:-420px; /* empezar fuera del sobre */
+  left:50%;
+  transform:translateX(-50%) translateY(28px) scale(.98);
+  width:92%;
+  max-height:260px;
+  overflow:auto;
+  background:#fff;
+  border-radius:14px;
+  padding:30px 28px 24px 28px;
+  color:#333;
+  font-family:'Great Vibes', 'Georgia', cursive; /* fuente cursiva elegante */
+  font-style:italic;
+  font-size:1.5rem; /* letra más grande */
+  line-height:1.9;
+  transition:bottom 0.9s cubic-bezier(.2,.9,.2,1), transform 0.7s cubic-bezier(.2,.9,.2,1), opacity 0.6s ease;
+  box-shadow:0 24px 60px rgba(0,0,0,.16);
+  opacity:0;
+}
+
+/* ABIERTO */
+.open .flap{box-shadow: inset 0 -6px 14px rgba(0,0,0,.08); animation:flapOpen 900ms cubic-bezier(.2,.9,.2,1) forwards}
+.open .letter{bottom:36px; transition-delay:0.08s}
+.letter.reveal{opacity:1; transform:translateX(-50%) translateY(0) scale(1); animation:letterPop 700ms cubic-bezier(.2,.9,.2,1) forwards}
+
+@keyframes flapOpen{
+  0%{transform:rotateX(0deg)}
+  60%{transform:rotateX(-220deg)}
+  80%{transform:rotateX(-170deg)}
+  100%{transform:rotateX(-180deg)}
+}
+
+@keyframes letterPop{
+  0%{transform:translateX(-50%) translateY(28px) scale(.96); opacity:0}
+  60%{transform:translateX(-50%) translateY(-10px) scale(1.03); opacity:1}
+  100%{transform:translateX(-50%) translateY(0) scale(1); opacity:1}
+}
+
+/* Párrafos con aparición escalonada */
+.letter p{opacity:0; transform:translateY(10px) scale(.99); transition:all 420ms cubic-bezier(.2,.9,.2,1)}
+.letter p.show{opacity:1; transform:translateY(0) scale(1)}
+
+/* Confeti/estrellas al abrir */
+.confetti{
+  position:absolute;
+  bottom:36px;
+  left:50%;
+  transform:translateX(-50%);
+  pointer-events:none;
+  font-size:20px;
+  will-change:transform,opacity;
+}
+@keyframes confettiFly{
+  0%{transform:translateY(0) translateX(0) scale(.6); opacity:1}
+  100%{transform:translateY(-260px) translateX(var(--tx)) rotate(360deg) scale(1); opacity:0}
+}
+
+/* Añadir un ligero desenfoque y transición al contenido para lectura línea a línea */
+.letter p{margin-bottom:0.8rem}
+
+/* CORAZONES */
+.heart{
+  position:absolute;
+  bottom:-20px;
+  animation:subir 6s linear infinite;
+}
+
+@keyframes subir{
+  to{transform:translateY(-110vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <img src="vico.jpg">
+  <h2>Feliz cumpleaños, Vico 💖</h2>
+  <div class="age">17</div>
+  <button onclick="abrir()">💌 Toca aquí para una sorpresa</button>
+</div>
+
+<div class="modal" id="modal">
+  <div class="envelope" id="env">
+    <div class="flap"></div>
+    <div class="stamp">❤️</div>
+
+    <div class="letter">
+      <p>Feliz cumpleaños, amor mío.</p>
+      <p>Hoy celebras tus 17 años y no puedo evitar agradecerle a la vida por ponerte en mi camino.</p>
+      <p>Me hace muy feliz que hayas llegado a mi vida, y deseo de corazón que podamos compartir muchos cumpleaños más, tuyos y míos.</p>
+
+      <p>Quiero verte crecer a mi lado, acompañarte en cada paso y regalarte miles de momentos lindos que recuerdes para siempre.</p>
+      <p>Feliz pumpe, amor de mi vida.</p>
+      <p>Espero que este día sea tan hermoso como tú.</p>
+
+      <p>Te amo bastante 💖</p>
+    </div>
+  </div>
+</div>
+
+<audio id="audio" src="musica.mp3"></audio>
+
+<script>
+/* corazones */
+for(let i=0;i<20;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerText="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=14+Math.random()*20+"px";
+  h.style.animationDuration=4+Math.random()*4+"s";
+  document.body.appendChild(h);
+}
+
+function abrir(){
+  const modal = document.getElementById("modal");
+  const env = document.getElementById("env");
+  const letter = document.querySelector('.letter');
+  modal.style.display = "flex";
+  // reiniciar cualquier confeti anterior
+  env.querySelectorAll('.confetti').forEach(c=>c.remove());
+  env.classList.add("open");
+  // confeti y efecto visual
+  burstConfetti(env, 14);
+  // revelar carta con 'pop' y luego mostrar párrafos en cascada
+  setTimeout(()=>{
+    letter.classList.add('reveal');
+    const ps = letter.querySelectorAll('p');
+    ps.forEach((p,i)=>{
+      setTimeout(()=> p.classList.add('show'), 320 + i*160);
+    });
+  },520);
+  const audio = document.getElementById("audio");
+  audio.currentTime = 0;
+  audio.play();
+}
+// Cerrar modal al hacer click fuera del sobre y reiniciar estado
+document.getElementById('modal').addEventListener('click', function(e){
+  if(e.target.id === 'modal'){
+    const env = document.getElementById('env');
+    const letter = document.querySelector('.letter');
+    env.classList.remove('open');
+    letter.classList.remove('reveal');
+    // quitar clases de párrafos para permitir replay
+    letter.querySelectorAll('p').forEach(p=>p.classList.remove('show'));
+    const audio = document.getElementById('audio');
+    audio.pause();
+    audio.currentTime = 0;
+    // limpiar confeti
+    env.querySelectorAll('.confetti').forEach(c=>c.remove());
+    // esperar a que la animación termine antes de ocultar
+    setTimeout(()=>{ document.getElementById('modal').style.display='none' }, 700);
+  }
+});
+
+// genera confeti alrededor del sobre
+function burstConfetti(container, count){
+  const icons = ['💖','✨','🎉','🌟','💫'];
+  for(let i=0;i<count;i++){
+    const s = document.createElement('div');
+    s.className = 'confetti';
+    s.innerText = icons[Math.floor(Math.random()*icons.length)];
+    // posición relativa al contenedor
+    const left = 12 + Math.random()*(container.clientWidth-24);
+    s.style.left = left + 'px';
+    const tx = (Math.random()*260 - 130) + 'px';
+    const dur = 900 + Math.random()*900;
+    s.style.setProperty('--tx', tx);
+    s.style.fontSize = (12 + Math.random()*24) + 'px';
+    s.style.animation = `confettiFly ${dur}ms cubic-bezier(.2,.9,.2,1) forwards`;
+    container.appendChild(s);
+    setTimeout(()=> s.remove(), dur+120);
+  }
+}
+</script>
+
+</body>
+</html>
+
